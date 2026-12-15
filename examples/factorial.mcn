@@ -1,0 +1,7 @@
+let n = 4
+let res = 1
+while (n > 1) {
+  res = res * n
+  n = n - 1
+}
+print(res)
