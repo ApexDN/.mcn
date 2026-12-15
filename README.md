@@ -10,6 +10,8 @@ Write `.mcn` code on the left, watch the lexer tokens and the real abstract synt
 
 ### 🔴 Live demo: [apexdn.github.io/.mcn](https://apexdn.github.io/.mcn/)
 
+![.mcn Studio — code on the left, live visual AST in the centre, variable scope + console on the right, time-travel timeline at the bottom](media/mcn-studio.png)
+
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Build](https://github.com/ApexDN/.mcn/actions/workflows/deploy.yml/badge.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue)

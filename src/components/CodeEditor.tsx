@@ -109,6 +109,9 @@ export default function CodeEditor({ value, onChange, activeLine, errorLine }: P
   const viewRef = useRef<EditorView | null>(null);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
+  // True while applying an external value (preset/upload) so the doc-sync
+  // dispatch does not echo back as a user edit and clear the trace.
+  const suppressRef = useRef(false);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -122,7 +125,7 @@ export default function CodeEditor({ value, onChange, activeLine, errorLine }: P
       EditorView.lineWrapping,
       marksField,
       EditorView.updateListener.of((update) => {
-        if (update.docChanged) onChangeRef.current(update.state.doc.toString());
+        if (update.docChanged && !suppressRef.current) onChangeRef.current(update.state.doc.toString());
       }),
       EditorView.theme({
         '&': { backgroundColor: '#F7F7F3', height: '100%' },
@@ -148,7 +151,12 @@ export default function CodeEditor({ value, onChange, activeLine, errorLine }: P
     const current = view.state.doc.toString();
     if (current !== value) {
       const sel = view.state.selection.main;
-      view.dispatch({ changes: { from: 0, to: current.length, insert: value }, selection: { anchor: Math.min(sel.anchor, value.length) } });
+      suppressRef.current = true;
+      try {
+        view.dispatch({ changes: { from: 0, to: current.length, insert: value }, selection: { anchor: Math.min(sel.anchor, value.length) } });
+      } finally {
+        suppressRef.current = false;
+      }
     }
   }, [value]);
 
