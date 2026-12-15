@@ -8,6 +8,8 @@
 
 Write `.mcn` code on the left, watch the lexer tokens and the real abstract syntax tree update live in the centre, then press **Run & Trace** and scrub backwards and forwards through every variable state with the timeline slider.
 
+### 🔴 Live demo: [apexdn.github.io/.mcn](https://apexdn.github.io/.mcn/)
+
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Build](https://github.com/ApexDN/.mcn/actions/workflows/deploy.yml/badge.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue)
